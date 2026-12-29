@@ -11,7 +11,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ macos-15-intel, macos-26 ]
+        # Apple silicon and Linux only. ai-agent-ops is shell and Ruby scripts with
+        # no compiled code, so an Intel macOS job adds no coverage. It spent over
+        # 3 hours in the tap-syntax step while other jobs took about 3 minutes.
+        os: [ macos-26 ]
         include:
           - os: ubuntu-latest
             container: ghcr.io/homebrew/brew:main
